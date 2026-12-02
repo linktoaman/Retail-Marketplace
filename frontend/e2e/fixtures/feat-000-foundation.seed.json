@@ -1,0 +1,118 @@
+{
+  "featureId": "FEAT-000",
+  "purpose": "Deterministic scenario examples only; not observed results or release evidence.",
+  "records": {
+    "viewport-narrow": {
+      "type": "previewViewport",
+      "name": "narrow screen",
+      "width": 375,
+      "height": 812
+    },
+    "viewport-wide": {
+      "type": "previewViewport",
+      "name": "wide screen",
+      "width": 1440,
+      "height": 900
+    },
+    "automated-gates-complete": {
+      "type": "automatedEvidenceExample",
+      "build": "pass",
+      "lint": "pass",
+      "catalogContract": "pass",
+      "branchCoveragePercent": {
+        "catalogFiltering": 80,
+        "cartRules": 80,
+        "checkoutValidation": 80
+      },
+      "prdJourneys": {
+        "mockCheckout": "pass",
+        "savedCart": "pass"
+      },
+      "dependencyScan": {
+        "status": "complete",
+        "unresolvedHigh": 0,
+        "unresolvedCritical": 0
+      },
+      "releaseSbom": "present",
+      "expectedAutomatedGate": "satisfied"
+    },
+    "release-blockers": {
+      "type": "releaseBlockerExamples",
+      "allOtherRequiredEvidence": "satisfactory",
+      "examples": [
+        { "build": "fail" },
+        { "lint": "fail" },
+        { "catalogContract": "fail" },
+        { "checkoutValidationBranchCoveragePercent": 79, "overallBranchCoveragePercent": 90 },
+        { "savedCartJourney": "skipped" },
+        { "mockCheckoutJourney": "fail" },
+        { "dependencyScan": "notRun" },
+        { "unresolvedHigh": 1 },
+        { "unresolvedCritical": 1 },
+        { "releaseSbom": "missing" }
+      ],
+      "expectedReleaseDecisionForEach": "blocked"
+    },
+    "real-device-checklist": {
+      "type": "realDeviceEvidenceExample",
+      "requiredBrowsers": ["desktop Chrome", "Safari on a physical phone"],
+      "listingTimingStart": "navigation with a cold storefront cache and sign-in already complete",
+      "listingTimingEnd": "visible product listing",
+      "maximumListingSeconds": 3,
+      "cartRecoveryCases": [
+        "refresh",
+        "reopen the same profile",
+        "unavailable storage",
+        "unreadable saved data",
+        "unavailable catalog products"
+      ],
+      "cartClearPaths": ["remove the last item", "complete mock checkout"],
+      "requiredAfterEachClearPath": "items remain absent after refresh and reopen"
+    },
+    "hosted-checklist": {
+      "type": "hostedEvidenceExample",
+      "environment": "company-managed protected HTTPS demo",
+      "requiredChecks": ["protected access and routing", "privacy", "rollback rehearsal"],
+      "rollbackRestores": ["previous static artifact", "matching access and routing configuration"]
+    },
+    "stakeholder-not-run": {
+      "type": "stakeholderEvidenceExample",
+      "technicalChecks": "pass",
+      "participation": [],
+      "expectedStakeholderGate": "pending"
+    },
+    "stakeholder-completion": {
+      "type": "stakeholderEvidenceExample",
+      "attemptsPerParticipant": 1,
+      "targetUnassistedPercent": 100,
+      "participation": [
+        {
+          "participantReference": "Example participant A",
+          "device": "desktop",
+          "reachedMockConfirmation": true,
+          "helpGiven": false,
+          "expectedCountsAsUnassisted": true
+        },
+        {
+          "participantReference": "Example participant B",
+          "device": "mobile",
+          "reachedMockConfirmation": true,
+          "helpGiven": true,
+          "expectedCountsAsUnassisted": false
+        }
+      ],
+      "expectedUnassistedPercent": 50,
+      "expectedStakeholderGate": "targetNotMet"
+    }
+  },
+  "scenarios": {
+    "FAC-001": ["viewport-narrow", "viewport-wide"],
+    "FAC-002": ["automated-gates-complete", "release-blockers"],
+    "FAC-003": [
+      "real-device-checklist",
+      "hosted-checklist",
+      "stakeholder-not-run",
+      "stakeholder-completion"
+    ]
+  }
+}
