@@ -1,0 +1,232 @@
+{
+  "featureId": "FEAT-003",
+  "purpose": "Deterministic cart examples with expected quantities and USD amounts in integer cents.",
+  "storageKey": "laptop-store-cart-v1",
+  "currency": "USD",
+  "records": {
+    "alder": {
+      "id": "alder",
+      "name": "Alder Air 13",
+      "brand": "Alder",
+      "priceCents": 69900,
+      "description": "A lightweight laptop for taking notes in class and browsing between lectures.",
+      "screen": "13.3″",
+      "specs": {
+        "processor": "Intel Core i5",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "13.3″ Full HD IPS",
+        "weight": "2.7 lb"
+      }
+    },
+    "meridian": {
+      "id": "meridian",
+      "name": "Meridian Studio 14",
+      "brand": "Meridian",
+      "priceCents": 94900,
+      "description": "A balanced everyday laptop for switching between work documents and study sessions.",
+      "screen": "14″",
+      "specs": {
+        "processor": "AMD Ryzen 5",
+        "memoryGB": 16,
+        "storageGB": 512,
+        "display": "14″ 2.2K IPS",
+        "weight": "3.1 lb"
+      }
+    },
+    "cart-empty": {
+      "type": "cart",
+      "snapshot": null,
+      "expected": { "lines": [], "unitCount": 0, "totalCents": 0, "checkoutLink": false }
+    },
+    "cart-alder-two": {
+      "type": "cart",
+      "snapshot": { "alder": 2 },
+      "expected": {
+        "lines": [{ "productId": "alder", "quantity": 2, "subtotalCents": 139800 }],
+        "unitCount": 2,
+        "totalCents": 139800
+      }
+    },
+    "cart-alder-three": {
+      "type": "cart",
+      "snapshot": { "alder": 3 },
+      "expected": {
+        "lines": [{ "productId": "alder", "quantity": 3, "subtotalCents": 209700 }],
+        "unitCount": 3,
+        "totalCents": 209700
+      }
+    },
+    "cart-meridian-one": {
+      "type": "cart",
+      "snapshot": { "meridian": 1 },
+      "expected": {
+        "lines": [{ "productId": "meridian", "quantity": 1, "subtotalCents": 94900 }],
+        "unitCount": 1,
+        "totalCents": 94900,
+        "checkoutLink": true
+      }
+    },
+    "cart-mixed-two-units": {
+      "type": "cart",
+      "snapshot": { "alder": 1, "meridian": 1 },
+      "expected": {
+        "lines": [
+          { "productId": "alder", "quantity": 1, "subtotalCents": 69900 },
+          { "productId": "meridian", "quantity": 1, "subtotalCents": 94900 }
+        ],
+        "unitCount": 2,
+        "totalCents": 164800
+      }
+    },
+    "cart-mixed-three-units": {
+      "type": "cart",
+      "snapshot": { "alder": 2, "meridian": 1 },
+      "expected": {
+        "lines": [
+          { "productId": "alder", "quantity": 2, "subtotalCents": 139800 },
+          { "productId": "meridian", "quantity": 1, "subtotalCents": 94900 }
+        ],
+        "unitCount": 3,
+        "totalCents": 234700,
+        "checkoutLink": true
+      }
+    },
+    "cart-mixed-four-units": {
+      "type": "cart",
+      "snapshot": { "alder": 3, "meridian": 1 },
+      "expected": {
+        "lines": [
+          { "productId": "alder", "quantity": 3, "subtotalCents": 209700 },
+          { "productId": "meridian", "quantity": 1, "subtotalCents": 94900 }
+        ],
+        "unitCount": 4,
+        "totalCents": 304600
+      }
+    },
+    "catalog-price-change": {
+      "type": "catalogPriceChange",
+      "cart": "cart-mixed-three-units",
+      "previousPricesCents": { "alder": 64900, "meridian": 94900 },
+      "previousTotalCents": 224700
+    },
+    "mock-checkout-clear": {
+      "type": "mockCheckout",
+      "requires": "FEAT-004",
+      "initialCart": "cart-mixed-three-units",
+      "details": {
+        "name": "Sample Shopper",
+        "email": "shopper@example.com",
+        "street": "100 Example Lane",
+        "city": "Sample City",
+        "country": "United States"
+      },
+      "expectedCart": "cart-empty"
+    },
+    "snapshot-corrupt": {
+      "type": "invalidSnapshot",
+      "problem": "unreadable text",
+      "rawSnapshot": "{\"alder\":",
+      "expectedCart": "cart-empty",
+      "expectedNotice": "Your saved cart could not be read. You can start a new cart."
+    },
+    "snapshot-invalid-quantity": {
+      "type": "invalidSnapshot",
+      "problem": "a laptop with a zero quantity",
+      "rawSnapshot": "{\"alder\":0}",
+      "expectedCart": "cart-empty",
+      "expectedNotice": "Your saved cart could not be read. You can start a new cart."
+    },
+    "snapshot-missing-product": {
+      "type": "reconciledSnapshot",
+      "snapshot": { "alder": 2, "retired-laptop": 3 },
+      "expectedDroppedProductIds": ["retired-laptop"],
+      "expectedCart": "cart-alder-two",
+      "expectedNotice": "Unavailable products were removed from your saved cart."
+    },
+    "storage-read-failure": {
+      "type": "storageFailure",
+      "operation": "getItem",
+      "initialSavedCart": "cart-meridian-one",
+      "expectedInitialCart": "cart-empty",
+      "expectedWarningAt": "restore",
+      "expectedCartAfterEdits": "cart-alder-two",
+      "expectedSavedCartAfterEdits": "cart-alder-two"
+    },
+    "storage-write-failure": {
+      "type": "storageFailure",
+      "operation": "setItem",
+      "initialSavedCart": "cart-alder-two",
+      "expectedWarningAt": "quantity update",
+      "expectedCartAfterEdits": "cart-alder-three",
+      "expectedSavedCartAfterEdits": "cart-alder-two"
+    },
+    "storage-clear-failure": {
+      "type": "storageFailure",
+      "operation": "removeItem",
+      "initialSavedCart": "cart-alder-two",
+      "expectedWarningAt": "last line removal",
+      "expectedCartAfterEdits": "cart-empty",
+      "expectedSavedCartAfterEdits": "cart-alder-two"
+    },
+    "viewport-desktop": {
+      "type": "previewViewport",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "expectedHorizontalOverflow": false
+    },
+    "viewport-mobile": {
+      "type": "previewViewport",
+      "name": "mobile",
+      "width": 375,
+      "height": 812,
+      "expectedHorizontalOverflow": false
+    }
+  },
+  "scenarios": {
+    "FAC-001": [
+      "alder",
+      "meridian",
+      "cart-empty",
+      "cart-alder-two",
+      "cart-mixed-three-units",
+      "cart-mixed-four-units",
+      "cart-mixed-two-units",
+      "cart-meridian-one"
+    ],
+    "FAC-002": [
+      "alder",
+      "meridian",
+      "cart-mixed-two-units",
+      "cart-mixed-three-units",
+      "cart-meridian-one",
+      "cart-empty",
+      "catalog-price-change",
+      "mock-checkout-clear"
+    ],
+    "FAC-003": [
+      "alder",
+      "meridian",
+      "cart-empty",
+      "cart-alder-two",
+      "cart-alder-three",
+      "cart-meridian-one",
+      "snapshot-corrupt",
+      "snapshot-invalid-quantity",
+      "snapshot-missing-product",
+      "storage-read-failure",
+      "storage-write-failure",
+      "storage-clear-failure"
+    ],
+    "FAC-004": [
+      "alder",
+      "meridian",
+      "viewport-desktop",
+      "viewport-mobile",
+      "cart-empty",
+      "cart-mixed-three-units",
+      "cart-meridian-one"
+    ]
+  }
+}
