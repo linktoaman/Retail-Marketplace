@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alder",
+    "name": "Alder Air 13",
+    "brand": "Alder",
+    "priceCents": 69900,
+    "description": "A lightweight laptop for taking notes in class and browsing between lectures.",
+    "screen": "13.3″",
+    "specs": {
+      "processor": "Intel Core i5",
+      "memoryGB": 8,
+      "storageGB": 256,
+      "display": "13.3″ Full HD IPS",
+      "weight": "2.7 lb"
+    }
+  },
+  {
+    "id": "meridian",
+    "name": "Meridian Studio 14",
+    "brand": "Meridian",
+    "priceCents": 94900,
+    "description": "A balanced everyday laptop for switching between work documents and study sessions.",
+    "screen": "14″",
+    "specs": {
+      "processor": "AMD Ryzen 5",
+      "memoryGB": 16,
+      "storageGB": 512,
+      "display": "14″ 2.2K IPS",
+      "weight": "3.1 lb"
+    }
+  },
+  {
+    "id": "northline",
+    "name": "Northline Pro 16",
+    "brand": "Northline",
+    "priceCents": 129900,
+    "description": "A roomy workstation for creative projects that need space for timelines and tool palettes.",
+    "screen": "16″",
+    "specs": {
+      "processor": "AMD Ryzen 7",
+      "memoryGB": 16,
+      "storageGB": 1024,
+      "display": "16″ 2.5K IPS",
+      "weight": "4.2 lb"
+    }
+  },
+  {
+    "id": "alder-go",
+    "name": "Alder Go 14",
+    "brand": "Alder",
+    "priceCents": 49900,
+    "description": "A practical school laptop for video calls, homework, and group assignments.",
+    "screen": "14″",
+    "specs": {
+      "processor": "Intel Core i3",
+      "memoryGB": 8,
+      "storageGB": 256,
+      "display": "14″ Full HD IPS",
+      "weight": "3.2 lb"
+    }
+  },
+  {
+    "id": "meridian-flex",
+    "name": "Meridian Flex 15",
+    "brand": "Meridian",
+    "priceCents": 79900,
+    "description": "A home multitasker with room for a household spreadsheet and browser tabs side by side.",
+    "screen": "15.6″",
+    "specs": {
+      "processor": "Intel Core i5",
+      "memoryGB": 16,
+      "storageGB": 512,
+      "display": "15.6″ Full HD IPS",
+      "weight": "3.8 lb"
+    }
+  },
+  {
+    "id": "northline-arc",
+    "name": "Northline Arc 14",
+    "brand": "Northline",
+    "priceCents": 109900,
+    "description": "A portable OLED laptop for sorting photos and trimming video clips on the go.",
+    "screen": "14″",
+    "specs": {
+      "processor": "Intel Core Ultra 5",
+      "memoryGB": 16,
+      "storageGB": 512,
+      "display": "14″ 2.8K OLED",
+      "weight": "3.0 lb"
+    }
+  }
+]
