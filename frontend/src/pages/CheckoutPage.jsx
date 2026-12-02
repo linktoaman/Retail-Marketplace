@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useOutletContext } from 'react-router';
 
 import { useCart } from '../cart/CartProvider.jsx';
 import { validateCheckout } from '../checkout/validateCheckout.js';
@@ -15,10 +15,11 @@ const fields = [
 ];
 const initialValues = Object.fromEntries(fields.map(({ name }) => [name, '']));
 
-function CheckoutForm() {
+function CheckoutForm({ clearCart, onComplete }) {
   const formId = useId();
   const formRef = useRef(null);
   const shouldFocusError = useRef(false);
+  const completed = useRef(false);
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const hasErrors = fields.some(({ name }) => Boolean(errors[name]));
@@ -40,9 +41,21 @@ function CheckoutForm() {
 
   function submit(event) {
     event.preventDefault();
+    if (completed.current) return;
+
     const nextErrors = validateCheckout(values);
-    shouldFocusError.current = Object.keys(nextErrors).length > 0;
-    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      shouldFocusError.current = true;
+      setErrors(nextErrors);
+      return;
+    }
+
+    if (!clearCart({ onlyIfNonempty: true })) return;
+
+    completed.current = true;
+    setValues(initialValues);
+    setErrors({});
+    onComplete();
   }
 
   return (
@@ -92,7 +105,8 @@ function CheckoutForm() {
 }
 
 export default function CheckoutPage() {
-  const { summary } = useCart();
+  const { summary, clearCart } = useCart();
+  const { onComplete } = useOutletContext();
 
   return (
     <>
@@ -109,7 +123,7 @@ export default function CheckoutPage() {
         </section>
       ) : (
         <div className="checkout-layout">
-          <CheckoutForm />
+          <CheckoutForm clearCart={clearCart} onComplete={onComplete} />
           <CartSummary summary={summary} mode="checkout" />
         </div>
       )}

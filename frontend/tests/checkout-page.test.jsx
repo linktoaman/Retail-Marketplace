@@ -29,18 +29,36 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
+  jest.restoreAllMocks();
   window.localStorage.clear();
   globalThis.IS_REACT_ACT_ENVIRONMENT = previousActEnvironment;
   globalThis.TextEncoder = previousTextEncoder;
 });
 
-async function openStore(path) {
+function HistoryControls() {
+  const { useLocation, useNavigate } = jest.requireActual('react-router');
+  const { pathname, search, hash, state } = useLocation();
+  const navigate = useNavigate();
+
+  return (
+    <div>
+      <output id="location" data-state={JSON.stringify(state)}>{pathname}{search}{hash}</output>
+      <button type="button" id="history-back" onClick={() => navigate(-1)}>Go back</button>
+      <button type="button" id="history-forward" onClick={() => navigate(1)}>Go forward</button>
+    </div>
+  );
+}
+
+async function openStore(path, { showHistory = false } = {}) {
   const { MemoryRouter } = jest.requireActual('react-router');
   const { default: App } = jest.requireActual('../src/App.jsx');
 
   await act(async () => root.render(
     <StrictMode>
-      <MemoryRouter initialEntries={[path]}><App /></MemoryRouter>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+        {showHistory && <HistoryControls />}
+      </MemoryRouter>
     </StrictMode>,
   ));
 }
@@ -70,6 +88,24 @@ async function submit(form) {
   const event = new Event('submit', { bubbles: true, cancelable: true });
   await act(async () => { form.dispatchEvent(event); });
   expect(event.defaultPrevented).toBe(true);
+}
+
+async function enterValidDetails() {
+  const entries = {
+    Name: 'Example Shopper',
+    Email: 'shopper@example.test',
+    'Street address': '42 Imaginary Lane',
+    City: 'Example City',
+    Country: 'Example Islands',
+  };
+  for (const [name, value] of Object.entries(entries)) {
+    await edit(field(name), value);
+  }
+}
+
+function expectRecovery() {
+  expect(find('main h1').textContent).toBe('Confirmation unavailable');
+  expect(find('main a[href="/"]').textContent).toBe('Browse laptops');
 }
 
 /** FEAT-004 / TASK-002 / AC-002: Blocks empty checkout and offers recovery links. */
@@ -173,4 +209,89 @@ test('keeps the cart and raw entries intact while correcting invalid fields', as
     City: ' Example City ',
   }));
   expect(find('.cart-summary').textContent).toBe(summary);
+});
+
+/** FEAT-004 / TASK-003 / AC-004: Checks one clear, safe confirmation, and reload/history recovery. */
+test('clears a valid cart once and only confirms the current visit', async () => {
+  window.localStorage.setItem(CART_STORAGE_KEY, savedCart);
+  await openStore(routes.cart, { showHistory: true });
+  await act(async () => find('main a[href="/checkout"]').click());
+  await enterValidDetails();
+  const remove = jest.spyOn(Storage.prototype, 'removeItem');
+  const form = find('form');
+
+  await act(async () => {
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  });
+
+  expect(remove).toHaveBeenCalledTimes(1);
+  expect(remove).toHaveBeenCalledWith(CART_STORAGE_KEY);
+  expect(window.localStorage.getItem(CART_STORAGE_KEY)).toBeNull();
+  expect(find('#location').textContent).toBe('/confirmation');
+  expect(find('#location').dataset.state).toBe('null');
+  expect(find('main h1').textContent).toBe('Mock checkout complete');
+  expect(find('main').textContent).toContain('Mock confirmation');
+  expect(find('main').textContent).toContain(
+    'No real order was placed and no payment was taken. Your cart is now empty.',
+  );
+  expect(find('main').textContent).not.toMatch(/Shopper|example\.test|Imaginary|Example City|Islands/);
+  expect(find('main a[href="/"]').textContent).toBe('Return to shopping');
+  expect(find('nav a[href="/cart"]').getAttribute('aria-label')).toBe('Cart, 0 items');
+
+  await act(async () => find('#history-back').click());
+  expect(find('.cart-empty h2').textContent).toBe('Your cart is empty');
+  await act(async () => find('#history-forward').click());
+  expectRecovery();
+
+  await act(async () => root.unmount());
+  root = createRoot(container);
+  await openStore(routes.confirmation);
+  expectRecovery();
+});
+
+/** FEAT-004 / TASK-003 / AC-004: Checks direct recovery without clearing a saved cart. */
+test('offers recovery on a direct visit with a saved cart', async () => {
+  window.localStorage.setItem(CART_STORAGE_KEY, savedCart);
+  await openStore(routes.confirmation);
+
+  expectRecovery();
+  expect(window.localStorage.getItem(CART_STORAGE_KEY)).toBe(savedCart);
+  expect(find('nav a[href="/cart"]').getAttribute('aria-label')).toBe('Cart, 3 items');
+});
+
+/** FEAT-004 / TASK-003 / AC-004: Checks in-memory completion and the warning after failed removal. */
+test('confirms in memory while warning that the older saved cart may return', async () => {
+  window.localStorage.setItem(CART_STORAGE_KEY, savedCart);
+  await openStore(routes.checkout);
+  await enterValidDetails();
+  const remove = jest.spyOn(Storage.prototype, 'removeItem').mockImplementationOnce(() => {
+    throw new Error('remove blocked');
+  });
+
+  await submit(find('form'));
+
+  expect(remove).toHaveBeenCalledWith(CART_STORAGE_KEY);
+  expect(find('main h1').textContent).toBe('Mock checkout complete');
+  expect(find('.cart-warning[role="alert"]').textContent).toMatch(/older cart may return/);
+  expect(window.localStorage.getItem(CART_STORAGE_KEY)).toBe(savedCart);
+  await act(async () => find('nav a[href="/cart"]').click());
+  expect(find('.cart-empty h2').textContent).toBe('Your cart is empty');
+  expect(find('.cart-warning[role="alert"]')).not.toBeNull();
+});
+
+/** FEAT-004 / TASK-003 / AC-004: Checks that abandoning an invalid attempt leaves no form data. */
+test('starts blank after leaving an invalid checkout for Cart', async () => {
+  window.localStorage.setItem(CART_STORAGE_KEY, savedCart);
+  await openStore(routes.checkout);
+  await edit(field('Name'), 'Example Shopper');
+  await submit(find('form'));
+  expect(find('form [role="alert"]')).not.toBeNull();
+
+  await act(async () => find('main a[href="/cart"]').click());
+  await act(async () => find('main a[href="/checkout"]').click());
+
+  expect(labels().map((label) => label.control.value)).toEqual(['', '', '', '', '']);
+  expect(find('form [role="alert"]')).toBeNull();
+  expect(window.localStorage.getItem(CART_STORAGE_KEY)).toBe(savedCart);
 });
