@@ -1,0 +1,127 @@
+{
+  "featureId": "FEAT-004",
+  "purpose": "Deterministic mock checkout examples using fictitious details and item-only USD totals in integer cents.",
+  "currency": "USD",
+  "records": {
+    "alder": {
+      "id": "alder",
+      "name": "Alder Air 13",
+      "brand": "Alder",
+      "priceCents": 69900,
+      "description": "A lightweight laptop for taking notes in class and browsing between lectures.",
+      "screen": "13.3″",
+      "specs": {
+        "processor": "Intel Core i5",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "13.3″ Full HD IPS",
+        "weight": "2.7 lb"
+      }
+    },
+    "meridian": {
+      "id": "meridian",
+      "name": "Meridian Studio 14",
+      "brand": "Meridian",
+      "priceCents": 94900,
+      "description": "A balanced everyday laptop for switching between work documents and study sessions.",
+      "screen": "14″",
+      "specs": {
+        "processor": "AMD Ryzen 5",
+        "memoryGB": 16,
+        "storageGB": 512,
+        "display": "14″ 2.2K IPS",
+        "weight": "3.1 lb"
+      }
+    },
+    "cart-mixed-three-units": {
+      "type": "cart",
+      "snapshot": { "alder": 2, "meridian": 1 },
+      "expected": {
+        "lines": [
+          { "productId": "alder", "quantity": 2, "subtotalCents": 139800 },
+          { "productId": "meridian", "quantity": 1, "subtotalCents": 94900 }
+        ],
+        "unitCount": 3,
+        "totalCents": 234700
+      }
+    },
+    "cart-empty": {
+      "type": "cart",
+      "snapshot": null,
+      "expected": { "lines": [], "unitCount": 0, "totalCents": 0 }
+    },
+    "details-blank": {
+      "type": "checkoutDetails",
+      "values": { "name": "", "email": "", "street": "", "city": "", "country": "" },
+      "expectedErrors": {
+        "name": "Enter a fictitious name.",
+        "email": "Enter a fictitious email address.",
+        "street": "Enter a fictitious street address.",
+        "city": "Enter a fictitious city.",
+        "country": "Enter a country."
+      }
+    },
+    "details-mixed-invalid": {
+      "type": "checkoutDetails",
+      "values": {
+        "name": "",
+        "email": "mock-checkout-agate@example",
+        "street": "\u0020\u0020\u0020",
+        "city": "Mock Checkout Pearl City",
+        "country": "Mock Checkout Coral Isles"
+      },
+      "expectedErrors": {
+        "name": "Enter a fictitious name.",
+        "email": "Enter a valid email format, such as shopper@example.test.",
+        "street": "Enter a fictitious street address."
+      }
+    },
+    "details-malformed-email": {
+      "type": "checkoutDetails",
+      "values": {
+        "name": "Mock Checkout Opal Shopper",
+        "email": "mock-checkout-agate@example",
+        "street": "64 Mock Checkout Jade Lane",
+        "city": "Mock Checkout Pearl City",
+        "country": "Mock Checkout Coral Isles"
+      },
+      "expectedErrors": {
+        "email": "Enter a valid email format, such as shopper@example.test."
+      }
+    },
+    "details-valid": {
+      "type": "checkoutDetails",
+      "values": {
+        "name": "Mock Checkout Opal Shopper",
+        "email": "mock-checkout-amber@example.test",
+        "street": "64 Mock Checkout Jade Lane",
+        "city": "Mock Checkout Pearl City",
+        "country": "Mock Checkout Coral Isles"
+      },
+      "expectedErrors": {}
+    },
+    "viewport-desktop": {
+      "type": "previewViewport",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "expectedHorizontalOverflow": false,
+      "expectedClippedControls": false
+    },
+    "viewport-mobile": {
+      "type": "previewViewport",
+      "name": "mobile",
+      "width": 375,
+      "height": 812,
+      "expectedHorizontalOverflow": false,
+      "expectedClippedControls": false
+    }
+  },
+  "scenarios": {
+    "FAC-001": ["alder", "meridian", "cart-mixed-three-units"],
+    "FAC-002": ["cart-empty", "cart-mixed-three-units", "details-blank", "details-mixed-invalid", "details-valid"],
+    "FAC-003": ["cart-mixed-three-units", "cart-empty", "details-valid"],
+    "FAC-004": ["cart-mixed-three-units", "cart-empty", "details-blank", "details-malformed-email", "details-valid"],
+    "FAC-005": ["viewport-desktop", "viewport-mobile", "cart-mixed-three-units", "details-malformed-email", "details-valid"]
+  }
+}
