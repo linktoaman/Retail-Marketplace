@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { getProduct } from '../catalog/catalog.js';
@@ -19,7 +20,12 @@ export default function ProductPage({ onAdd }) {
     );
   }
 
-  const { brand, name, description, priceCents, specs } = product;
+  return <ProductDetail key={product.id} product={product} onAdd={onAdd} />;
+}
+
+function ProductDetail({ product, onAdd }) {
+  const [feedback, setFeedback] = useState(null);
+  const { id, brand, name, description, priceCents, specs } = product;
   const { processor, memoryGB, storageGB, display, weight } = specs;
   const specRows = [
     ['Processor', processor],
@@ -28,6 +34,13 @@ export default function ProductPage({ onAdd }) {
     ['Display', display],
     ['Weight', weight],
   ];
+
+  function handleAdd() {
+    const quantity = onAdd(id);
+    setFeedback(quantity === undefined
+      ? { message: `The quantity limit for ${name} has been reached.` }
+      : { quantity, message: `Added ${name} to your cart. Quantity in cart: ${quantity}.` });
+  }
 
   return (
     <div className="product-page">
@@ -46,10 +59,14 @@ export default function ProductPage({ onAdd }) {
             className="button product-add"
             type="button"
             disabled={!onAdd}
-            onClick={onAdd ? () => onAdd(productId) : undefined}
+            onClick={handleAdd}
           >
             Add to cart
           </button>
+          <div className="product-cart-feedback">
+            <p role="status">{feedback?.message}</p>
+            {feedback?.quantity && <Link to={routes.cart}>View cart</Link>}
+          </div>
           <section className="card product-specs" aria-labelledby="specifications-heading">
             <h2 id="specifications-heading">Specifications</h2>
             <dl>
