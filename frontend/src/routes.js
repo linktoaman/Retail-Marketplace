@@ -1,6 +1,8 @@
+const productBasePath = '/products';
+
 export const routes = Object.freeze({
   home: '/',
-  product: '/products/:productId',
+  product: `${productBasePath}/:productId`,
   cart: '/cart',
   checkout: '/checkout',
   confirmation: '/confirmation',
@@ -16,5 +18,5 @@ export function productPath(productId) {
     throw new TypeError('Product ID must be a nonempty string other than "." or "..".');
   }
 
-  return `/products/${encodeURIComponent(productId)}`;
+  return `${productBasePath}/${encodeURIComponent(productId)}`;
 }
