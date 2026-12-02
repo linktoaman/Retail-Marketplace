@@ -7,7 +7,10 @@ export default {
   testMatch: ['<rootDir>/tests/**/?(*.)+(spec|test).js?(x)'],
   collectCoverageFrom: ['src/**/*.{js,jsx}'],
   coverageReporters: ['text', 'json-summary'],
-  ...(hasDomainSources ? { coverageThreshold: { [domainSources]: { branches: 80 } } } : {}),
+  coverageThreshold: {
+    './src/catalog/filters.js': { branches: 80 },
+    ...(hasDomainSources ? { [domainSources]: { branches: 80 } } : {}),
+  },
   transform: {
     '^.+\\.jsx?$': [
       'babel-jest',
