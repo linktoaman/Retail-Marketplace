@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f5ed;
+  --surface: #fffdf7;
+  --sage: #e4ebdf;
+  --forest: #244637;
+  --ink: #202e27;
+  --muted: #4e5c54;
+  --border: #aab7a9;
+  --control-border: #6b7d70;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --content-width: 75rem;
+  --gutter: 1rem;
+  --control-height: 2.75rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+@media (min-width: 40rem) {
+  :root { --gutter: 1.5rem; }
+}
+
+@media (min-width: 64rem) {
+  :root { --gutter: 2rem; }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#root {
+  display: flex;
+  min-block-size: 100vh;
+  flex-direction: column;
+}
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.store-header {
+  background: var(--sage);
+  border-block-end: 1px solid var(--border);
+  padding-block: 0.5rem;
+}
+
+.store-brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  font: 700 1.375rem / 1.2 var(--display-font);
+  text-decoration: none;
+}
+
+.store-brand:hover {
+  text-decoration: underline;
+}
+
+.store-main {
+  flex: 1;
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.store-footer {
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--forest);
+  font-family: var(--display-font);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--forest);
+}
+
+.page-intro {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+}
+
+.page-intro p, .card p {
+  color: var(--muted);
+}
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: var(--gutter);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--control-height);
+  max-inline-size: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--forest);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--forest);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--sage);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: var(--gutter);
+  z-index: 1;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
