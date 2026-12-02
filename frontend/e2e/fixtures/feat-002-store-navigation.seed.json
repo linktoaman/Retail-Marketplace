@@ -1,0 +1,174 @@
+{
+  "featureId": "FEAT-002",
+  "purpose": "Deterministic examples and expected outcomes only, not execution or release evidence.",
+  "environments": {
+    "integrated": {
+      "requires": ["FEAT-003 cart and restoration", "FEAT-004 guarded mock checkout"]
+    },
+    "hosted": {
+      "requires": [
+        "ARC-OQ-003 resolved",
+        "Company-managed protected HTTPS demo",
+        "Paired static build and routing and access configuration",
+        "Separate browser profiles with approved access states"
+      ],
+      "evidence": "pending"
+    }
+  },
+  "records": {
+    "viewport-desktop": {
+      "type": "previewViewport",
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    "viewport-mobile": {
+      "type": "previewViewport",
+      "name": "mobile",
+      "width": 375,
+      "height": 812
+    },
+    "cart-empty": {
+      "type": "cart",
+      "items": []
+    },
+    "cart-with-laptops": {
+      "type": "cart",
+      "items": [
+        { "productId": "alder", "quantity": 2 },
+        { "productId": "meridian", "quantity": 1 }
+      ]
+    },
+    "listing-route": {
+      "type": "route",
+      "path": "/",
+      "expectedView": "Laptop listing"
+    },
+    "known-product-route": {
+      "type": "route",
+      "path": "/products/alder",
+      "productId": "alder",
+      "expectedView": "Alder Air 13 details"
+    },
+    "cart-route": {
+      "type": "route",
+      "path": "/cart",
+      "expectedView": "Cart"
+    },
+    "checkout-route": {
+      "type": "route",
+      "path": "/checkout",
+      "expectedWithItems": "Checkout form and summary",
+      "expectedWithoutItems": "Checkout blocked with a way back to Cart"
+    },
+    "confirmation-route": {
+      "type": "route",
+      "path": "/confirmation",
+      "expectedAfterMockCheckout": "Simulated confirmation with no real order or payment",
+      "expectedInFreshSession": "Confirmation unavailable with a way back to the laptop listing"
+    },
+    "unknown-route": {
+      "type": "route",
+      "path": "/host-verification-unknown-route",
+      "expectedView": "Page not found",
+      "recoveryPath": "/"
+    },
+    "unknown-product-route": {
+      "type": "route",
+      "path": "/products/host-verification-missing-laptop",
+      "expectedView": "Product not found",
+      "recoveryPath": "/"
+    },
+    "entry-file": {
+      "type": "staticFile",
+      "path": "/index.html",
+      "expectedWithApprovedAccess": "Deployed storefront entry"
+    },
+    "deployed-script": {
+      "type": "staticFile",
+      "pathSource": "Module entry script path from the active build's index.html",
+      "expectedWithApprovedAccess": "Exact deployed script bytes with a JavaScript content type"
+    },
+    "missing-script": {
+      "type": "staticFile",
+      "path": "/assets/host-verification-missing.js",
+      "prerequisite": "Confirm the path is absent from the active build",
+      "expectedStatusWithApprovedAccess": 404,
+      "returnsStorefrontEntry": false
+    },
+    "profile-signed-out": {
+      "type": "accessProfile",
+      "session": "signedOut",
+      "expectedProtectedRead": "signInRequired",
+      "returnsArtifactBytes": false
+    },
+    "profile-out-of-group": {
+      "type": "accessProfile",
+      "session": "signedIn",
+      "inApprovedGroup": false,
+      "expectedProtectedRead": "accessDenied",
+      "returnsArtifactBytes": false
+    },
+    "profile-approved": {
+      "type": "accessProfile",
+      "session": "signedIn",
+      "inApprovedGroup": true,
+      "expectedProtectedRead": "serveMatchingArtifactOrRouteFallback"
+    },
+    "candidate-build": {
+      "type": "releaseFixture",
+      "artifactFixture": "navigation-candidate-static-build",
+      "configFixture": "navigation-candidate-host-rules",
+      "catalogExamples": [
+        { "productId": "alder", "priceCents": 69900 },
+        { "productId": "meridian", "priceCents": 94900 }
+      ],
+      "savedCartRecord": "cart-with-laptops"
+    },
+    "previous-build": {
+      "type": "releaseFixture",
+      "artifactFixture": "navigation-previous-static-build",
+      "configFixture": "navigation-previous-host-rules",
+      "catalogExamples": [{ "productId": "alder", "priceCents": 64900 }],
+      "absentProductIds": ["meridian"],
+      "expectedRestoredItems": [{ "productId": "alder", "quantity": 2 }],
+      "expectedTotalCents": 129800
+    }
+  },
+  "scenarios": {
+    "FAC-001": [
+      "viewport-desktop",
+      "viewport-mobile",
+      "cart-with-laptops",
+      "listing-route",
+      "known-product-route",
+      "cart-route",
+      "checkout-route"
+    ],
+    "FAC-002": [
+      "profile-approved",
+      "cart-empty",
+      "cart-with-laptops",
+      "listing-route",
+      "known-product-route",
+      "cart-route",
+      "checkout-route",
+      "confirmation-route",
+      "unknown-route",
+      "unknown-product-route"
+    ],
+    "FAC-003": [
+      "profile-signed-out",
+      "profile-out-of-group",
+      "profile-approved",
+      "listing-route",
+      "known-product-route",
+      "entry-file",
+      "deployed-script",
+      "missing-script",
+      "cart-with-laptops",
+      "candidate-build",
+      "previous-build"
+    ]
+  }
+}
