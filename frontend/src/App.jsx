@@ -1,22 +1,11 @@
+import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router';
 
+import { defaultFilters } from './catalog/filters.js';
 import StoreShell from './components/StoreShell.jsx';
+import CatalogPage from './pages/CatalogPage.jsx';
+import ProductPage from './pages/ProductPage.jsx';
 import { routes } from './routes.js';
-
-function ListingEntry() {
-  return (
-    <>
-      <div className="page-intro">
-        <h1>Browse laptops</h1>
-        <p>Explore the Laptop Store prototype.</p>
-      </div>
-      <section className="card" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading">Laptop catalog</h2>
-        <p>No laptops are listed yet.</p>
-      </section>
-    </>
-  );
-}
 
 function NotFound() {
   return (
@@ -29,10 +18,16 @@ function NotFound() {
 }
 
 export default function App() {
+  const [filters, setFilters] = useState(defaultFilters);
+
   return (
     <StoreShell>
       <Routes>
-        <Route path={routes.home} element={<ListingEntry />} />
+        <Route
+          path={routes.home}
+          element={<CatalogPage filters={filters} onFiltersChange={setFilters} />}
+        />
+        <Route path={routes.product} element={<ProductPage />} />
         <Route path={routes.notFound} element={<NotFound />} />
       </Routes>
     </StoreShell>

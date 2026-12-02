@@ -6,7 +6,7 @@ Feature: FEAT-000 React Storefront Foundation
   Scenario Outline: The storefront opens in both previews and fits the screen
     Given the <preview> is available without a separate application service
     When a shopper opens the storefront entry on the <screen>
-    Then the shopper sees the Laptop Store header, the Browse laptops heading, and the prototype notice
+    Then the shopper sees the Laptop Store header, the Shop laptops heading, and the prototype notice
     And the header, main content, and footer fit without clipping or horizontal scrolling
 
     Examples:
