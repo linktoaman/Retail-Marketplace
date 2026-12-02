@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "jest",
+    "test:catalog": "jest --runTestsByPath tests/catalog.contract.test.js tests/filters.test.js tests/catalog-views.test.jsx",
     "test:coverage": "jest --coverage",
     "test:e2e": "playwright test"
   },
