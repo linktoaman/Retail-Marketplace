@@ -59,22 +59,23 @@ Do not upload reports from a protected workspace to public services.
 
 ## 2. Hosted deployment gates
 
-Verify the exact release artifact on the company-managed protected HTTPS demo (host delivery is
-FEAT-002). Retain pass/fail and sanitized supporting evidence for each check:
+**Pending (ARC-OQ-003).** Before hosted deployment, resolve the prerequisite in the
+[hosting policy](../deploy/hosting-policy.md) and pair the versioned platform-native
+routing/access configuration with the exact release artifact. Use the
+[host verification runbook](host-verification.md) on the protected HTTPS demo. Keep the gate
+pending until the hosted checks, including the rollback rehearsal, have passing evidence;
+local preview is not evidence of hosted access control.
 
-- **Access and routing:** Signed-out users must not receive protected content; signed-in users
-  outside the approved group must be denied. Check `/`, direct routes and refreshes, and static
-  assets. Verify authorized access and deep-link fallback, and that missing assets return a
-  not-found response rather than the app shell.
+- **Access and routing:** Retain the runbook matrix results for signed-out, out-of-group, and
+  approved users, plus the separate missing-asset and client route recovery checks.
 - **Privacy:** Use fictitious values. Verify checkout data does not appear in requests, URLs,
   logs or browser persistence; the cart snapshot contains only product IDs and quantities.
   Verify no shopper telemetry, external data/assets, remote fonts, bundled secrets, payment
   prompts or real orders. Keep passwords, tokens, entered values and raw sensitive traces out
   of retained evidence.
-- **Rollback:** Restore the previous static artifact and its matching versioned routing/access
-  configuration. Retest protected entry, denial outside the group, authorized deep-link refresh,
-  and same-profile cart restore/reconciliation against the restored catalog. Record the restored
-  versions and results. Rollback is unverified until rehearsed.
+- **Rollback:** Retain the restored artifact and configuration versions, rerun the access and
+  routing checks, and record same-profile cart reconciliation against the restored catalog
+  without rolling back browser storage (ARD-OPS-003).
 
 ## 3. Real-device gates
 
