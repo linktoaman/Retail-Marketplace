@@ -57,16 +57,18 @@ export default function CartProvider({ children }) {
     return () => { active = false; };
   }, [restore]);
 
-  function editCart(action) {
+  function editCart(action, { onlyIfNonempty = false } = {}) {
     const { type, productId } = action;
     const previous = restore();
     const next = cartReducer(previous, action);
+    if (type === 'clear' && onlyIfNonempty && next === previous) return false;
     if (next === previous && type !== 'clear') return;
 
     const { status } = saveCart(next);
     currentQuantities.current = next;
     dispatch({ type: 'edit', quantities: next, status });
     if (type === 'add' || type === 'update') return next[productId];
+    if (type === 'clear') return true;
   }
 
   return (
@@ -75,7 +77,7 @@ export default function CartProvider({ children }) {
       addItem: (productId) => editCart({ type: 'add', productId }),
       updateQuantity: (productId, quantity) => editCart({ type: 'update', productId, quantity }),
       removeItem: (productId) => editCart({ type: 'remove', productId }),
-      clearCart: () => editCart({ type: 'clear' }),
+      clearCart: (options) => editCart({ type: 'clear' }, options),
       restoreNotice,
       persistenceWarning,
     }}>
