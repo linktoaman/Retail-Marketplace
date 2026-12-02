@@ -30,8 +30,8 @@ test('boots on an unknown route and moves focus to the catalog after returning h
     });
 
     expect(window.location.pathname).toBe('/');
-    expect(main.querySelector('h1').textContent).toBe('Browse laptops');
-    expect(main.querySelector('h2').textContent).toBe('Laptop catalog');
+    expect(main.querySelector('h1').textContent).toBe('Find the laptop that fits your day');
+    expect(main.querySelector('h2').textContent).toBe('Shop laptops');
     expect(document.activeElement).toBe(main);
   } finally {
     const root = createRoot.mock.results[0]?.value;

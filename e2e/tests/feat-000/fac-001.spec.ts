@@ -27,9 +27,9 @@ for (const preview of previews) {
           await page.goto(preview.url);
         });
 
-        await test.step('Then the shopper sees the Laptop Store header, the Browse laptops heading, and the prototype notice', async () => {
+        await test.step('Then the shopper sees the Laptop Store header, the Shop laptops heading, and the prototype notice', async () => {
           await expect(header.getByRole('link', { name: 'Laptop Store', exact: true })).toBeVisible();
-          await expect(main.getByRole('heading', { name: 'Browse laptops', level: 1, exact: true })).toBeVisible();
+          await expect(main.getByRole('heading', { name: 'Shop laptops', level: 2, exact: true })).toBeVisible();
           await expect(footer.getByText('Prototype storefront', { exact: false })).toBeVisible();
         });
 
