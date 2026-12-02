@@ -1,0 +1,444 @@
+{
+  "featureId": "FEAT-001",
+  "purpose": "The bundled catalog and synthetic price-boundary catalog are separate scenario inputs. Use the synthetic catalog only for the boundary scenario; it is not part of the storefront catalog.",
+  "catalogs": {
+    "bundled": [
+      "alder",
+      "meridian",
+      "northline",
+      "alder-go",
+      "meridian-flex",
+      "northline-arc"
+    ],
+    "syntheticPriceBoundaries": [
+      "synthetic-boundary-69999",
+      "synthetic-boundary-70000",
+      "synthetic-boundary-99999",
+      "synthetic-boundary-100000"
+    ]
+  },
+  "records": {
+    "alder": {
+      "id": "alder",
+      "name": "Alder Air 13",
+      "brand": "Alder",
+      "priceCents": 69900,
+      "description": "A lightweight laptop for taking notes in class and browsing between lectures.",
+      "screen": "13.3″",
+      "specs": {
+        "processor": "Intel Core i5",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "13.3″ Full HD IPS",
+        "weight": "2.7 lb"
+      }
+    },
+    "meridian": {
+      "id": "meridian",
+      "name": "Meridian Studio 14",
+      "brand": "Meridian",
+      "priceCents": 94900,
+      "description": "A balanced everyday laptop for switching between work documents and study sessions.",
+      "screen": "14″",
+      "specs": {
+        "processor": "AMD Ryzen 5",
+        "memoryGB": 16,
+        "storageGB": 512,
+        "display": "14″ 2.2K IPS",
+        "weight": "3.1 lb"
+      }
+    },
+    "northline": {
+      "id": "northline",
+      "name": "Northline Pro 16",
+      "brand": "Northline",
+      "priceCents": 129900,
+      "description": "A roomy workstation for creative projects that need space for timelines and tool palettes.",
+      "screen": "16″",
+      "specs": {
+        "processor": "AMD Ryzen 7",
+        "memoryGB": 16,
+        "storageGB": 1024,
+        "display": "16″ 2.5K IPS",
+        "weight": "4.2 lb"
+      }
+    },
+    "alder-go": {
+      "id": "alder-go",
+      "name": "Alder Go 14",
+      "brand": "Alder",
+      "priceCents": 49900,
+      "description": "A practical school laptop for video calls, homework, and group assignments.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Intel Core i3",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "14″ Full HD IPS",
+        "weight": "3.2 lb"
+      }
+    },
+    "meridian-flex": {
+      "id": "meridian-flex",
+      "name": "Meridian Flex 15",
+      "brand": "Meridian",
+      "priceCents": 79900,
+      "description": "A home multitasker with room for a household spreadsheet and browser tabs side by side.",
+      "screen": "15.6″",
+      "specs": {
+        "processor": "Intel Core i5",
+        "memoryGB": 16,
+        "storageGB": 512,
+        "display": "15.6″ Full HD IPS",
+        "weight": "3.8 lb"
+      }
+    },
+    "northline-arc": {
+      "id": "northline-arc",
+      "name": "Northline Arc 14",
+      "brand": "Northline",
+      "priceCents": 109900,
+      "description": "A portable OLED laptop for sorting photos and trimming video clips on the go.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Intel Core Ultra 5",
+        "memoryGB": 16,
+        "storageGB": 512,
+        "display": "14″ 2.8K OLED",
+        "weight": "3.0 lb"
+      }
+    },
+    "synthetic-boundary-69999": {
+      "id": "synthetic-boundary-69999",
+      "name": "Synthetic Boundary Laptop 1",
+      "brand": "Boundary Demo",
+      "priceCents": 69999,
+      "description": "A synthetic laptop used only to check displayed price boundaries.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Demo processor",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "14″ Full HD IPS",
+        "weight": "3.0 lb"
+      }
+    },
+    "synthetic-boundary-70000": {
+      "id": "synthetic-boundary-70000",
+      "name": "Synthetic Boundary Laptop 2",
+      "brand": "Boundary Demo",
+      "priceCents": 70000,
+      "description": "A synthetic laptop used only to check displayed price boundaries.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Demo processor",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "14″ Full HD IPS",
+        "weight": "3.0 lb"
+      }
+    },
+    "synthetic-boundary-99999": {
+      "id": "synthetic-boundary-99999",
+      "name": "Synthetic Boundary Laptop 3",
+      "brand": "Boundary Demo",
+      "priceCents": 99999,
+      "description": "A synthetic laptop used only to check displayed price boundaries.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Demo processor",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "14″ Full HD IPS",
+        "weight": "3.0 lb"
+      }
+    },
+    "synthetic-boundary-100000": {
+      "id": "synthetic-boundary-100000",
+      "name": "Synthetic Boundary Laptop 4",
+      "brand": "Boundary Demo",
+      "priceCents": 100000,
+      "description": "A synthetic laptop used only to check displayed price boundaries.",
+      "screen": "14″",
+      "specs": {
+        "processor": "Demo processor",
+        "memoryGB": 8,
+        "storageGB": 256,
+        "display": "14″ Full HD IPS",
+        "weight": "3.0 lb"
+      }
+    },
+    "unfiltered-listing": {
+      "catalog": "bundled",
+      "criteria": {
+        "search": "",
+        "brand": "",
+        "priceBand": ""
+      },
+      "expectedProductIds": [
+        "alder",
+        "meridian",
+        "northline",
+        "alder-go",
+        "meridian-flex",
+        "northline-arc"
+      ],
+      "currency": "USD",
+      "expectsSeparateCatalogRequest": false
+    },
+    "invalid-catalog-examples": {
+      "catalog": "bundled",
+      "examples": [
+        {
+          "defect": "a product with a price in fractional cents",
+          "productId": "alder",
+          "changes": {
+            "priceCents": 69900.5
+          },
+          "expectedContractResult": "rejected"
+        },
+        {
+          "defect": "two products sharing the same product identity",
+          "productId": "meridian",
+          "changes": {
+            "id": "alder"
+          },
+          "expectedContractResult": "rejected"
+        }
+      ]
+    },
+    "intersection-criteria": {
+      "catalog": "bundled",
+      "stages": [
+        {
+          "criteria": {
+            "search": "  14  ",
+            "brand": "",
+            "priceBand": ""
+          },
+          "expectedProductIds": [
+            "meridian",
+            "alder-go",
+            "northline-arc"
+          ]
+        },
+        {
+          "criteria": {
+            "search": "  14  ",
+            "brand": "Alder",
+            "priceBand": "under-700"
+          },
+          "expectedProductIds": [
+            "alder-go"
+          ]
+        },
+        {
+          "criteria": {
+            "search": "  14  ",
+            "brand": "Alder",
+            "priceBand": "1000-and-up"
+          },
+          "expectedProductIds": []
+        }
+      ]
+    },
+    "price-band-examples": {
+      "catalog": "syntheticPriceBoundaries",
+      "examples": [
+        {
+          "label": "Under $700",
+          "criteria": {
+            "search": "",
+            "brand": "",
+            "priceBand": "under-700"
+          },
+          "expectedProductIds": [
+            "synthetic-boundary-69999"
+          ]
+        },
+        {
+          "label": "$700–$999.99",
+          "criteria": {
+            "search": "",
+            "brand": "",
+            "priceBand": "700-to-999"
+          },
+          "expectedProductIds": [
+            "synthetic-boundary-70000",
+            "synthetic-boundary-99999"
+          ]
+        },
+        {
+          "label": "$1,000 and up",
+          "criteria": {
+            "search": "",
+            "brand": "",
+            "priceBand": "1000-and-up"
+          },
+          "expectedProductIds": [
+            "synthetic-boundary-100000"
+          ]
+        }
+      ]
+    },
+    "chip-and-empty-reset": {
+      "catalog": "bundled",
+      "removedCriterion": "search",
+      "initial": {
+        "criteria": {
+          "search": "14",
+          "brand": "Alder",
+          "priceBand": "under-700"
+        },
+        "expectedProductIds": [
+          "alder-go"
+        ]
+      },
+      "afterRemoval": {
+        "criteria": {
+          "search": "",
+          "brand": "Alder",
+          "priceBand": "under-700"
+        },
+        "expectedProductIds": [
+          "alder",
+          "alder-go"
+        ]
+      },
+      "noResults": {
+        "criteria": {
+          "search": "",
+          "brand": "Alder",
+          "priceBand": "1000-and-up"
+        },
+        "expectedProductIds": []
+      },
+      "afterReset": {
+        "criteria": {
+          "search": "",
+          "brand": "",
+          "priceBand": ""
+        },
+        "expectedProductIds": [
+          "alder",
+          "meridian",
+          "northline",
+          "alder-go",
+          "meridian-flex",
+          "northline-arc"
+        ]
+      }
+    },
+    "detail-navigation": {
+      "catalog": "bundled",
+      "criteriaBeforeOpening": {
+        "search": "14",
+        "brand": "Alder",
+        "priceBand": "under-700"
+      },
+      "firstProductId": "alder-go",
+      "criteriaAfterReturning": {
+        "search": "14",
+        "brand": "Alder",
+        "priceBand": "under-700"
+      },
+      "expectedProductIdsAfterReturning": [
+        "alder-go"
+      ],
+      "criteriaBeforeOpeningSecond": {
+        "search": "",
+        "brand": "",
+        "priceBand": ""
+      },
+      "secondProductId": "northline",
+      "expectedActionLabel": "Add to cart"
+    },
+    "unknown-product-recovery": {
+      "catalog": "bundled",
+      "unknownLookupValue": "unlisted-laptop",
+      "expectedRecoveryLabel": "Browse laptops",
+      "expectedProductIdsAfterRecovery": [
+        "alder",
+        "meridian",
+        "northline",
+        "alder-go",
+        "meridian-flex",
+        "northline-arc"
+      ]
+    },
+    "viewport-desktop": {
+      "name": "desktop screen",
+      "width": 1440,
+      "height": 900,
+      "filtersPlacement": "beside the grid",
+      "cardColumns": 3,
+      "detailLayout": "side by side"
+    },
+    "viewport-mobile": {
+      "name": "mobile screen",
+      "width": 375,
+      "height": 812,
+      "filtersPlacement": "above the grid",
+      "cardColumns": 1,
+      "detailLayout": "vertically"
+    },
+    "responsive-browsing": {
+      "catalog": "bundled",
+      "initialCriteria": {
+        "search": "",
+        "brand": "",
+        "priceBand": ""
+      },
+      "criteria": {
+        "search": "",
+        "brand": "Northline",
+        "priceBand": ""
+      },
+      "expectedProductIds": [
+        "northline",
+        "northline-arc"
+      ],
+      "detailProductId": "northline"
+    }
+  },
+  "scenarios": {
+    "FAC-001": [
+      "unfiltered-listing",
+      "invalid-catalog-examples",
+      "alder",
+      "meridian",
+      "northline",
+      "alder-go",
+      "meridian-flex",
+      "northline-arc"
+    ],
+    "FAC-002": [
+      "intersection-criteria",
+      "price-band-examples",
+      "chip-and-empty-reset",
+      "alder",
+      "meridian",
+      "northline",
+      "alder-go",
+      "meridian-flex",
+      "northline-arc",
+      "synthetic-boundary-69999",
+      "synthetic-boundary-70000",
+      "synthetic-boundary-99999",
+      "synthetic-boundary-100000"
+    ],
+    "FAC-003": [
+      "detail-navigation",
+      "unknown-product-recovery",
+      "alder-go",
+      "northline"
+    ],
+    "FAC-004": [
+      "viewport-desktop",
+      "viewport-mobile",
+      "responsive-browsing",
+      "northline",
+      "northline-arc"
+    ]
+  }
+}
