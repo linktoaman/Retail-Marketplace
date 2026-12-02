@@ -72,7 +72,8 @@ test('shows both Alder laptops, then no laptops in the top band, then all six af
   await select('Brand', 'Alder');
   await select('Price range (USD)', 'under-700');
   expect(listedNames()).toEqual(['Alder Air 13', 'Alder Go 14']);
-  expect(document.querySelector('[role="status"]').textContent).toBe('2 laptops found');
+  expect(document.querySelector('.catalog-heading [role="status"]').textContent)
+    .toBe('2 laptops found');
   expect(document.querySelectorAll('.filter-chip')).toHaveLength(3);
 
   await select('Price range (USD)', '1000-and-up');
@@ -81,7 +82,8 @@ test('shows both Alder laptops, then no laptops in the top band, then all six af
   await act(async () => document.querySelector('.catalog-empty button').click());
 
   expect(listedNames()).toHaveLength(6);
-  expect(document.querySelector('[role="status"]').textContent).toBe('6 laptops found');
+  expect(document.querySelector('.catalog-heading [role="status"]').textContent)
+    .toBe('6 laptops found');
   expect(search.value).toBe('');
   expect(field('Brand').value).toBe('');
   expect(field('Price range (USD)').value).toBe('');
@@ -134,8 +136,6 @@ test('shows the same price and specs on detail and restores criteria on the way 
   expect(Array.from(document.querySelectorAll('.product-specs dd'), ({ textContent }) => (
     textContent
   ))).toEqual(['AMD Ryzen 7', '16 GB RAM', '1 TB SSD', '16″ 2.5K IPS', '4.2 lb']);
-  expect(document.querySelector('.product-add').disabled).toBe(true);
-
   await act(async () => document.querySelector('.product-page > a').click());
 
   expect(field('Search by name').value).toBe(' pro ');

@@ -58,13 +58,15 @@ export default function CartProvider({ children }) {
   }, [restore]);
 
   function editCart(action) {
+    const { type, productId } = action;
     const previous = restore();
     const next = cartReducer(previous, action);
-    if (next === previous && action.type !== 'clear') return;
+    if (next === previous && type !== 'clear') return;
 
     const { status } = saveCart(next);
     currentQuantities.current = next;
     dispatch({ type: 'edit', quantities: next, status });
+    if (type === 'add' || type === 'update') return next[productId];
   }
 
   return (

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 
 import { routes } from '../routes.js';
 
-export default function StoreShell({ children, cartUnitCount = 0 }) {
+export default function StoreShell({ children, cartUnitCount = 0n }) {
   const { pathname } = useLocation();
   const previousPathname = useRef(pathname);
   const mainRef = useRef(null);
@@ -34,7 +34,7 @@ export default function StoreShell({ children, cartUnitCount = 0 }) {
               className="store-nav-link"
               to={routes.cart}
               end
-              aria-label={`Cart, ${cartUnitCount} ${cartUnitCount === 1 ? 'item' : 'items'}`}
+              aria-label={`Cart, ${cartUnitCount} ${cartUnitCount === 1n ? 'item' : 'items'}`}
             >
               Cart <span className="store-cart-count" aria-hidden="true">{cartUnitCount}</span>
             </NavLink>
